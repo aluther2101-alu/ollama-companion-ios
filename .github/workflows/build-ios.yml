@@ -1,0 +1,104 @@
+name: Build iOS App & Gov Guardrails
+
+on:
+  push:
+    branches: [ "main", "master", "develop" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  container-guardrails:
+    name: "Stage 0-3 (Linux Container): Secrets, SwiftLint SAST, Tests, Coverage >= 80%, SCA & SBOM"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Stage 0: Secret-Scanning (Gitleaks)"
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: "Stage 1: Swift-6-Container-Build, SAST, AST-Check & Coverage-Gate (>= 80%)"
+        run: ./scripts/build-in-container.sh
+
+      - name: "Stage 1c: Supply-Chain & CVE-Scan (Trivy SCA)"
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: "Stage 3: CycloneDX SBOM erzeugen"
+        uses: anchore/sbom-action@v0
+        with:
+          format: cyclonedx-json
+          output-file: ollama-companion-ios-sbom.cyclonedx.json
+          upload-artifact: false
+
+      - name: Compliance-Reports (SBOM & Coverage) hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: ollama-companion-ios-compliance-reports
+          path: |
+            ollama-companion-ios-sbom.cyclonedx.json
+            build/reports/coverage-summary.json
+          if-no-files-found: error
+
+  ios-xcode-build:
+    name: "Stage 2 (macOS Xcode 16): Native iOS 17+ App & Simulator Build"
+    needs: container-guardrails
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Xcode 16 auswählen
+        run: sudo xcode-select -s /Applications/Xcode_16.2.app || true
+
+      - name: SwiftPM Core Unit-Tests auf macOS ausführen
+        run: swift test --parallel
+
+      - name: Xcode-Projekt aus project.yml erzeugen
+        run: |
+          if command -v xcodegen >/dev/null 2>&1; then
+            xcodegen generate
+          else
+            python3 ./scripts/generate-xcodeproj.py
+          fi
+
+      - name: Native iOS-App für Simulator kompilieren (ohne Signaturzwang)
+        run: |
+          xcodebuild \
+            -project OllamaCompanion.xcodeproj \
+            -scheme OllamaCompanion \
+            -configuration Release \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Kompiliertes iOS Simulator-App-Bundle archivieren & hochladen
+        run: |
+          mkdir -p build/artifacts
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/DerivedData/Build/Products/Release-iphonesimulator/OllamaCompanion.app \
+            build/artifacts/OllamaCompanion-iphonesimulator.app.zip
+
+      - name: iOS App-Artifact hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: ollama-companion-ios-simulator-app
+          path: build/artifacts/OllamaCompanion-iphonesimulator.app.zip
+          if-no-files-found: error

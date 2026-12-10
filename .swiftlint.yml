@@ -1,0 +1,53 @@
+included:
+  - Sources/OllamaCompanionCore
+  - Sources/OllamaCompanionIOS
+  - Tests/OllamaCompanionCoreTests
+
+disabled_rules:
+  - trailing_comma
+  - opening_brace
+  - todo
+  - nesting
+  - large_tuple
+  - cyclomatic_complexity
+  - function_body_length
+  - type_body_length
+  - file_length
+  - function_parameter_count
+  - identifier_name
+
+opt_in_rules:
+  - empty_count
+
+line_length:
+  warning: 160
+  error: 200
+  ignores_urls: true
+  ignores_comments: true
+
+force_cast: error
+force_try: error
+
+custom_rules:
+  no_sqlite_insert_or_replace:
+    name: "Kein SQLite INSERT OR REPLACE (ADR-01)"
+    regex: 'INSERT\s+OR\s+REPLACE'
+    match_kinds:
+      - string
+    included: "Sources/.*"
+    message: "Verwende INSERT ... ON CONFLICT(id) DO UPDATE statt INSERT OR REPLACE (verhindert ON DELETE CASCADE Datenverlust)."
+    severity: error
+
+  no_pii_console_logging:
+    name: "Kein PII-/Debug-Konsolenlogging (DSGVO Art. 25)"
+    regex: '\b(print|debugPrint|NSLog)\s*\('
+    included: "Sources/.*"
+    message: "Konsolen-Logging in Produktionscode ist gemäß DSGVO Art. 25 / BSI IT-Grundschutz untersagt."
+    severity: error
+
+  no_unprotected_pasteboard_assignment:
+    name: "Kein ungeschütztes UIPasteboard.general.string (DSGVO Art. 25)"
+    regex: 'UIPasteboard\.general\.string\s*='
+    included: "Sources/.*"
+    message: "Nutze SensitivePasteboard.copyText(...) mit .localOnly und Ablaufzeit statt direktem UIPasteboard.general.string."
+    severity: error

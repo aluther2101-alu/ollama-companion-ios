@@ -1,0 +1,6 @@
+#ifndef OLLAMA_COMPANION_CSQLITE3_SHIM_H
+#define OLLAMA_COMPANION_CSQLITE3_SHIM_H
+
+#include <sqlite3.h>
+
+#endif

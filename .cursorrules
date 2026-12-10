@@ -1,0 +1,10 @@
+# .cursorrules – Behördliches Vibe-Coding SOP (Ollama Companion iOS)
+
+Befolge verbindlich die Architektur- und Compliance-Vorgaben aus `GEMINI.md`, `PRD.md` und `Context.md`:
+
+1. **SOP & Micro-Sprints:** Arbeite in atomaren, testbaren Schritten (max. 15 Min.). Erkläre vor Code-Änderungen kurz Ursache und Lösungsweg.
+2. **SQLite3 & FTS5:** Niemals `INSERT OR REPLACE` auf Tabellen mit `ON DELETE CASCADE` verwenden – immer `INSERT ... ON CONFLICT(id) DO UPDATE` und parametrisierte `sqlite3_bind_*`-Statements nutzen. Keine Base64-Bilder oder Texte `> 32.000` Zeichen in SQLite speichern.
+3. **BSI IT-Grundschutz:** Keine hartcodierten Secrets, kein PII-Logging (`print`/`NSLog` in `Sources/` verboten), Stream-Reads über `BoundedTextReader.readUpTo` begrenzen, SSRF-Prüfung bei URL-Abrufen einhalten, Keychain (`WhenUnlockedThisDeviceOnly`) und Modern-TLS + zeitkonstantes SHA-256-TOFU-Pinning nutzen.
+4. **DSGVO Art. 25:** Nur UUIDv4-Primärschlüssel, `isExcludedFromBackup = true`, echtes physisches Löschen (SQLite + FTS5 + Dateien), `SensitivePasteboard` (`.localOnly` + `120 s` Ablauf), `requiresOnDeviceRecognition = true` als Standard für Spracheingabe.
+5. **BITV 2.0 & ISO 9241-110:** Mindest-Touchfläche `48x48 pt`, Farbkontrast `>= 4.5:1`, vollständige VoiceOver-Semantik (`.isHeader`, `accessibilityValue`, LaTeX-Formelansage), Hardware-Shortcuts (`Cmd+Return`, `Esc`), Bestätigungsdialoge vor jedem endgültigen Löschen.
+6. **Definition of Done:** Keine SwiftLint-Regeln stummschalten, um Fehler zu kaschieren. `./scripts/build-in-container.sh` (Tests, Coverage `>= 80 %`, SwiftLint, AST-Syntaxcheck, XcodeGen) muss vollständig grün sein.
