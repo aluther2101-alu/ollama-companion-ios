@@ -46,7 +46,15 @@ Der Container führt automatisiert alle behördlichen Guardrails aus:
 5. **Stage 1d – Code-Coverage-Gate (`>= 80 %` auf `OllamaCompanionCore`)** mit JSON-Bericht unter `build/reports/coverage-summary.json`
 6. **Stage 2 – Deterministische Generierung von `OllamaCompanion.xcodeproj`** für Xcode 16
 
-## Native Kompilierung für iPhone & iPad (macOS / GitHub Actions)
+## Native Kompilierung & `.ipa`-Erzeugung für iPhone & iPad
 
-- Lokal unter macOS mit Xcode 16+: `open OllamaCompanion.xcodeproj` (oder `xcodegen generate` über `project.yml`).
-- Automatisiert in GitHub Actions unter `.github/workflows/build-ios.yml` (Linux-Container-Guardrails + Trivy SCA + CycloneDX SBOM + nativer `macos-15` `xcodebuild` für iOS 17+).
+> **Technischer Hinweis zu Linux-Containern & Apple-SDK-Lizenz:** Apples proprietäres `iPhoneOS.sdk` (`SwiftUI`, `UIKit`, ARM64-Mach-O-Linker) darf lizenzrechtlich nicht in Linux-Containern verteilt werden. Der lokale Linux-Container verifiziert daher 100 % der Fach-, Datenbank-, Sicherheits- und Parser-Logik inkl. SwiftUI-Syntax und erzeugt `OllamaCompanion.xcodeproj`, während das finale ARM64-`.ipa`-Paket über Xcode (macOS oder GitHub Actions `macos-15`) gelinkt wird.
+
+- **Automatisch per GitHub Actions (`macos-15` Runner):**
+  Unter `.github/workflows/build-ios.yml` kompiliert der Job `ios-xcode-build` nach erfolgreichem Linux-Container-Gate automatisch das installierbare ARM64-Paket (`ollama-companion-ios-ipa` → `OllamaCompanion-unsigned.ipa`, installierbar via SideStore / AltStore / Sideloadly oder signierbar per MDM) und hängt es bei `v*`-Tags an ein GitHub Release an.
+- **Auf macOS (Xcode 16+):**
+  ```bash
+  ./scripts/package-ipa-macos.sh
+  ```
+  Die fertige `.ipa`-Datei liegt danach (analog zum Android-Output-Pfad) unter:
+  - `build/outputs/ipa/OllamaCompanion-unsigned.ipa`

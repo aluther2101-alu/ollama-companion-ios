@@ -1,4 +1,4 @@
-name: Build iOS App & Gov Guardrails
+name: Build iOS IPA & Gov Guardrails
 
 on:
   push:
@@ -56,7 +56,7 @@ jobs:
           if-no-files-found: error
 
   ios-xcode-build:
-    name: "Stage 2 (macOS Xcode 16): Native iOS 17+ App & Simulator Build"
+    name: "Stage 2 (macOS Xcode 16): Native iOS 17+ IPA & Simulator Build"
     needs: container-guardrails
     runs-on: macos-15
 
@@ -70,35 +70,44 @@ jobs:
       - name: SwiftPM Core Unit-Tests auf macOS ausführen
         run: swift test --parallel
 
-      - name: Xcode-Projekt aus project.yml erzeugen
-        run: |
-          if command -v xcodegen >/dev/null 2>&1; then
-            xcodegen generate
-          else
-            python3 ./scripts/generate-xcodeproj.py
-          fi
+      - name: ARM64 iOS-Gerätepaket (.ipa) erzeugen
+        run: ./scripts/package-ipa-macos.sh
 
-      - name: Native iOS-App für Simulator kompilieren (ohne Signaturzwang)
+      - name: Native iOS-App zusätzlich für Simulator kompilieren
         run: |
           xcodebuild \
             -project OllamaCompanion.xcodeproj \
             -scheme OllamaCompanion \
             -configuration Release \
             -destination "generic/platform=iOS Simulator" \
-            -derivedDataPath build/DerivedData \
+            -derivedDataPath build/DerivedDataSim \
             CODE_SIGNING_ALLOWED=NO \
             build
-
-      - name: Kompiliertes iOS Simulator-App-Bundle archivieren & hochladen
-        run: |
-          mkdir -p build/artifacts
+          mkdir -p build/outputs/simulator
           ditto -c -k --sequesterRsrc --keepParent \
-            build/DerivedData/Build/Products/Release-iphonesimulator/OllamaCompanion.app \
-            build/artifacts/OllamaCompanion-iphonesimulator.app.zip
+            build/DerivedDataSim/Build/Products/Release-iphonesimulator/OllamaCompanion.app \
+            build/outputs/simulator/OllamaCompanion-iphonesimulator.app.zip
 
-      - name: iOS App-Artifact hochladen
+      - name: iOS IPA als Artifact hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: ollama-companion-ios-ipa
+          path: build/outputs/ipa/OllamaCompanion-unsigned.ipa
+          if-no-files-found: error
+
+      - name: iOS Simulator-Bundle als Artifact hochladen
         uses: actions/upload-artifact@v4
         with:
           name: ollama-companion-ios-simulator-app
-          path: build/artifacts/OllamaCompanion-iphonesimulator.app.zip
+          path: build/outputs/simulator/OllamaCompanion-iphonesimulator.app.zip
           if-no-files-found: error
+
+      - name: GitHub Release bei Versions-Tag erstellen
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/outputs/ipa/OllamaCompanion-unsigned.ipa
+            build/outputs/simulator/OllamaCompanion-iphonesimulator.app.zip
+            
+          generate_release_notes: true
