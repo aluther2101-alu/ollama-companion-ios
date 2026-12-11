@@ -4,7 +4,7 @@ import SwiftUI
 
 public extension View {
     /// BITV 2.0 / WCAG 2.2 AA: Erzwingt eine Mindest-Touchfläche von `48x48 pt` auf interaktiven Elementen.
-    func accessibleMinTouchTarget() -> some View {
+    nonisolated func accessibleMinTouchTarget() -> some View {
         self
             .frame(minWidth: 48, minHeight: 48)
             .contentShape(Rectangle())

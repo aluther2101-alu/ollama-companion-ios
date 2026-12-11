@@ -26,7 +26,7 @@ private struct UncheckedAudioRequestBox: @unchecked Sendable {
 /// On-Device-bevorzugte Spracheingabe (`requiresOnDeviceRecognition = true` als Privacy by Default)
 /// sowie barrierefreie deutsche Sprachausgabe (`AVSpeechSynthesizer`) mit Markdown-Bereinigung.
 @MainActor
-public final class IOSSpeechController: NSObject, ObservableObject, @preconcurrency AVSpeechSynthesizerDelegate {
+public final class IOSSpeechController: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     @Published public private(set) var isRecordingDictation: Bool = false
     @Published public private(set) var speakingTargetId: String?
     @Published public private(set) var speechErrorMessage: String?
