@@ -14,6 +14,20 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "21BB7F0B5E6C7937961D5FF6"
+               BuildableName = "libOllamaCompanionCore.a"
+               BlueprintName = "OllamaCompanionCore"
+               ReferencedContainer = "container:OllamaCompanion.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "ECF538608E4FDC909DBA4D4C"
                BuildableName = "OllamaCompanion.app"
                BlueprintName = "OllamaCompanion"

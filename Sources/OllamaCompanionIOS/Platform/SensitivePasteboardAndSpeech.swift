@@ -19,6 +19,10 @@ public enum SensitivePasteboard {
     }
 }
 
+private struct UncheckedAudioRequestBox: @unchecked Sendable {
+    let request: SFSpeechAudioBufferRecognitionRequest
+}
+
 /// On-Device-bevorzugte Spracheingabe (`requiresOnDeviceRecognition = true` als Privacy by Default)
 /// sowie barrierefreie deutsche Sprachausgabe (`AVSpeechSynthesizer`) mit Markdown-Bereinigung.
 @MainActor
@@ -69,12 +73,16 @@ public final class IOSSpeechController: NSObject, ObservableObject, @preconcurre
         speakingTargetId = nil
     }
 
-    public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        speakingTargetId = nil
+    nonisolated public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        Task { @MainActor [weak self] in
+            self?.speakingTargetId = nil
+        }
     }
 
-    public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-        speakingTargetId = nil
+    nonisolated public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        Task { @MainActor [weak self] in
+            self?.speakingTargetId = nil
+        }
     }
 
     public func toggleDictation(
@@ -142,9 +150,10 @@ public final class IOSSpeechController: NSObject, ObservableObject, @preconcurre
 
             let inputNode = audioEngine.inputNode
             let recordingFormat = inputNode.outputFormat(forBus: 0)
+            let requestBox = UncheckedAudioRequestBox(request: request)
             inputNode.removeTap(onBus: 0)
             inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
-                request.append(buffer)
+                requestBox.request.append(buffer)
             }
 
             audioEngine.prepare()
@@ -152,12 +161,14 @@ public final class IOSSpeechController: NSObject, ObservableObject, @preconcurre
             isRecordingDictation = true
 
             recognitionTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
+                let formattedText = result?.bestTranscription.formattedString
+                let shouldStop = (error != nil) || (result?.isFinal == true)
                 Task { @MainActor in
                     guard let self else { return }
-                    if let text = result?.bestTranscription.formattedString, !text.isEmpty {
-                        onTranscript(text)
+                    if let formattedText, !formattedText.isEmpty {
+                        onTranscript(formattedText)
                     }
-                    if error != nil || (result?.isFinal == true) {
+                    if shouldStop {
                         self.stopDictation()
                     }
                 }

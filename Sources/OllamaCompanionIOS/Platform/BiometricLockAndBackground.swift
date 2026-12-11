@@ -36,13 +36,14 @@ public final class BiometricLockController: ObservableObject {
 
         let reason = "Bestätige deine Identität für den Zugriff auf deine lokalen Chats."
         context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { [weak self] success, evalError in
+            let errorMessage = evalError?.localizedDescription
             Task { @MainActor in
                 guard let self else { return }
                 if success {
                     self.unlockedInSession = true
                     self.lastAuthError = nil
                 } else {
-                    self.lastAuthError = evalError?.localizedDescription
+                    self.lastAuthError = errorMessage
                 }
             }
         }

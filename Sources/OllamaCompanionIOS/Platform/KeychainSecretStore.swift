@@ -69,7 +69,7 @@ public final class KeychainSecretStore: SecretStoreProtocol, @unchecked Sendable
             var addQuery = baseQuery
             addQuery[kSecValueData as String] = secretData
             addQuery[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
-            addQuery[kSecAttrSynchronizable as String] = kCFBooleanFalse
+            addQuery[kSecAttrSynchronizable as String] = false
             let addStatus = SecItemAdd(addQuery as CFDictionary, nil)
             guard addStatus == errSecSuccess else {
                 throw KeychainStoreError.unexpectedStatus(addStatus)

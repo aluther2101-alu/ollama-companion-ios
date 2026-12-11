@@ -7,22 +7,57 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		951CB2EF7F862008ADE892A3 /* IOSAppContainerAndViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237858EDC125502B29655A35 /* IOSAppContainerAndViewModel.swift */; };
-		872648769E598C8A27BD5EC6 /* OllamaCompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B38A990198EF47F9E525E8D /* OllamaCompanionApp.swift */; };
-		E05464AC5AA51347679B09AE /* BiometricLockAndBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587D921E17E30270B4C1385C /* BiometricLockAndBackground.swift */; };
-		3DE6BF8CFE5B8845BF53C56C /* IOSAttachmentImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05485717034F2BAD45F6A6F6 /* IOSAttachmentImporter.swift */; };
-		4593A9986D1367973597559B /* KeychainSecretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB113C3C9DAB20B335B6B38D /* KeychainSecretStore.swift */; };
-		4DCC5DB321506FFDCFD9D182 /* SensitivePasteboardAndSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB28AFD16B6132C94438F78 /* SensitivePasteboardAndSpeech.swift */; };
-		2192488B4C6F5C8F3B20608A /* URLSessionTofuTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642EEB07B55DA0E999247F98 /* URLSessionTofuTransport.swift */; };
-		A8C0931CDDF80B29A76F4110 /* ChatWorkspaceAndCardsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B4667F08F93ED409E9B186 /* ChatWorkspaceAndCardsViews.swift */; };
-		9A8289A6319E7FE892D9C740 /* RichMarkdownAndMathViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 483217D03ADBA620E22F4181 /* RichMarkdownAndMathViews.swift */; };
-		98CB53C688316F9729516483 /* ConfigurationSheetsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0242AFC93B0DE627378AC2D6 /* ConfigurationSheetsViews.swift */; };
-		A6050B48AC698380AFA1AA88 /* OllamaCompanionCore in Frameworks */ = {isa = PBXBuildFile; productRef = BE902EE78925389E5E13FE3A /* OllamaCompanionCore */; };
-		D0C19E2AFE84FF83F295679E /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 633F2F44535042D989606951 /* libsqlite3.tbd */; };
+		0DFB189F366377094927C836 /* AttachmentStorageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF775DAD02D49DB04EE9DBE /* AttachmentStorageManager.swift */; };
+		7A7231F2AEB02F3BDEFF81E9 /* ChatExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3BF629EC0F3774CDCD1C7D /* ChatExporter.swift */; };
+		3F3107667226A64073A8FF83 /* ChatStreamOrchestrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B1D28E5BD67D21C87A3580C /* ChatStreamOrchestrator.swift */; };
+		46C37315BD117427F7893AFA /* TokenEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F7084E5AAEC1BA1A551454 /* TokenEstimator.swift */; };
+		670F187F2FA6FA3AD9135AA0 /* FormattingEngines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33140DA41FAC6F747FA0F428 /* FormattingEngines.swift */; };
+		524548FB5F4E1677F26DAF8C /* DomainModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B55D6616A36AC88FCC2EF3 /* DomainModels.swift */; };
+		CDF57FC3E80393AFCD93B85B /* OllamaApiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B47532F7D41440878DC0642 /* OllamaApiClient.swift */; };
+		2B7D8E17114E2E43AD5F1381 /* OllamaDtosAndAccumulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41AB4CD42135C2CB939BF038 /* OllamaDtosAndAccumulator.swift */; };
+		5593CCF34FE1F44DCD272A84 /* SQLiteDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 489D5713091487C638F2D375 /* SQLiteDatabase.swift */; };
+		7F675E4B37AD871738B5AAD5 /* SSRFGuardAndWebExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B8CB6D04371395275DF0D5 /* SSRFGuardAndWebExtractor.swift */; };
+		BA0380F42F0E406B1B30356F /* SecretAndPreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E96D15A23D30E02FDC4738 /* SecretAndPreferencesStore.swift */; };
+		2B33D7B9EC5332C9E12DED0D /* SecurityValidators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071CAF4622D3ED577BF702D8 /* SecurityValidators.swift */; };
+		277C65B8D614082C18595FA0 /* IOSAppContainerAndViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237858EDC125502B29655A35 /* IOSAppContainerAndViewModel.swift */; };
+		18C129E55F6D5B1F69C9F333 /* OllamaCompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B38A990198EF47F9E525E8D /* OllamaCompanionApp.swift */; };
+		0CFDE85BB8B3FE51D1F38D9A /* BiometricLockAndBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587D921E17E30270B4C1385C /* BiometricLockAndBackground.swift */; };
+		CEB3D8B61DB5AC336B28F2A9 /* IOSAttachmentImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05485717034F2BAD45F6A6F6 /* IOSAttachmentImporter.swift */; };
+		25248C5727B5785215C22185 /* KeychainSecretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB113C3C9DAB20B335B6B38D /* KeychainSecretStore.swift */; };
+		16CF601DE3C08F4AD07E16C2 /* SensitivePasteboardAndSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB28AFD16B6132C94438F78 /* SensitivePasteboardAndSpeech.swift */; };
+		08FDF7A77574BFDAD49C488B /* URLSessionTofuTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642EEB07B55DA0E999247F98 /* URLSessionTofuTransport.swift */; };
+		2BB4A955EF0CF6CEAB1CA3C0 /* ChatWorkspaceAndCardsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B4667F08F93ED409E9B186 /* ChatWorkspaceAndCardsViews.swift */; };
+		DB348383C7F6BC3C217D4998 /* RichMarkdownAndMathViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 483217D03ADBA620E22F4181 /* RichMarkdownAndMathViews.swift */; };
+		4ADA459D5909A13EE5839EC7 /* ConfigurationSheetsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0242AFC93B0DE627378AC2D6 /* ConfigurationSheetsViews.swift */; };
+		649CF4F9C2F1F83C7BDBA607 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 633F2F44535042D989606951 /* libsqlite3.tbd */; };
+		DF7FE828342D1C2111B6AFDC /* libOllamaCompanionCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 68BA0FFDC6651A763004D4BE /* libOllamaCompanionCore.a */; };
+		AB0F8EE8639329AA816DF418 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 633F2F44535042D989606951 /* libsqlite3.tbd */; };
 		9AB6F0E6F5614E82D5EC6D6F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A7C330D606FF09E443AC6E05 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		0193056B2619BDFBEFCBAB97 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7783EEF4CA17F415BCE80EFA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 21BB7F0B5E6C7937961D5FF6;
+			remoteInfo = OllamaCompanionCore;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		6DF775DAD02D49DB04EE9DBE /* AttachmentStorageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AttachmentStorageManager.swift"; path = "Sources/OllamaCompanionCore/Domain/AttachmentStorageManager.swift"; sourceTree = "<group>"; };
+		DB3BF629EC0F3774CDCD1C7D /* ChatExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChatExporter.swift"; path = "Sources/OllamaCompanionCore/Domain/ChatExporter.swift"; sourceTree = "<group>"; };
+		7B1D28E5BD67D21C87A3580C /* ChatStreamOrchestrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChatStreamOrchestrator.swift"; path = "Sources/OllamaCompanionCore/Domain/ChatStreamOrchestrator.swift"; sourceTree = "<group>"; };
+		01F7084E5AAEC1BA1A551454 /* TokenEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TokenEstimator.swift"; path = "Sources/OllamaCompanionCore/Domain/TokenEstimator.swift"; sourceTree = "<group>"; };
+		33140DA41FAC6F747FA0F428 /* FormattingEngines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FormattingEngines.swift"; path = "Sources/OllamaCompanionCore/Formatting/FormattingEngines.swift"; sourceTree = "<group>"; };
+		10B55D6616A36AC88FCC2EF3 /* DomainModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DomainModels.swift"; path = "Sources/OllamaCompanionCore/Models/DomainModels.swift"; sourceTree = "<group>"; };
+		3B47532F7D41440878DC0642 /* OllamaApiClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OllamaApiClient.swift"; path = "Sources/OllamaCompanionCore/Network/OllamaApiClient.swift"; sourceTree = "<group>"; };
+		41AB4CD42135C2CB939BF038 /* OllamaDtosAndAccumulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OllamaDtosAndAccumulator.swift"; path = "Sources/OllamaCompanionCore/Network/OllamaDtosAndAccumulator.swift"; sourceTree = "<group>"; };
+		489D5713091487C638F2D375 /* SQLiteDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SQLiteDatabase.swift"; path = "Sources/OllamaCompanionCore/Persistence/SQLiteDatabase.swift"; sourceTree = "<group>"; };
+		23B8CB6D04371395275DF0D5 /* SSRFGuardAndWebExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SSRFGuardAndWebExtractor.swift"; path = "Sources/OllamaCompanionCore/Security/SSRFGuardAndWebExtractor.swift"; sourceTree = "<group>"; };
+		84E96D15A23D30E02FDC4738 /* SecretAndPreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SecretAndPreferencesStore.swift"; path = "Sources/OllamaCompanionCore/Security/SecretAndPreferencesStore.swift"; sourceTree = "<group>"; };
+		071CAF4622D3ED577BF702D8 /* SecurityValidators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SecurityValidators.swift"; path = "Sources/OllamaCompanionCore/Security/SecurityValidators.swift"; sourceTree = "<group>"; };
 		237858EDC125502B29655A35 /* IOSAppContainerAndViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "IOSAppContainerAndViewModel.swift"; path = "Sources/OllamaCompanionIOS/App/IOSAppContainerAndViewModel.swift"; sourceTree = "<group>"; };
 		2B38A990198EF47F9E525E8D /* OllamaCompanionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OllamaCompanionApp.swift"; path = "Sources/OllamaCompanionIOS/App/OllamaCompanionApp.swift"; sourceTree = "<group>"; };
 		587D921E17E30270B4C1385C /* BiometricLockAndBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BiometricLockAndBackground.swift"; path = "Sources/OllamaCompanionIOS/Platform/BiometricLockAndBackground.swift"; sourceTree = "<group>"; };
@@ -33,6 +68,7 @@
 		C5B4667F08F93ED409E9B186 /* ChatWorkspaceAndCardsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChatWorkspaceAndCardsViews.swift"; path = "Sources/OllamaCompanionIOS/UI/Chat/ChatWorkspaceAndCardsViews.swift"; sourceTree = "<group>"; };
 		483217D03ADBA620E22F4181 /* RichMarkdownAndMathViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RichMarkdownAndMathViews.swift"; path = "Sources/OllamaCompanionIOS/UI/Markdown/RichMarkdownAndMathViews.swift"; sourceTree = "<group>"; };
 		0242AFC93B0DE627378AC2D6 /* ConfigurationSheetsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ConfigurationSheetsViews.swift"; path = "Sources/OllamaCompanionIOS/UI/Sheets/ConfigurationSheetsViews.swift"; sourceTree = "<group>"; };
+		68BA0FFDC6651A763004D4BE /* libOllamaCompanionCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libOllamaCompanionCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		758A67B57105816712F912B6 /* OllamaCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OllamaCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		633F2F44535042D989606951 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
 		A7C330D606FF09E443AC6E05 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = Config/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -40,12 +76,20 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		78FF99A83EC2637957207333 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				649CF4F9C2F1F83C7BDBA607 /* libsqlite3.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		241AAC85599E712082B78443 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A6050B48AC698380AFA1AA88 /* OllamaCompanionCore in Frameworks */,
-				D0C19E2AFE84FF83F295679E /* libsqlite3.tbd in Frameworks */,
+				DF7FE828342D1C2111B6AFDC /* libOllamaCompanionCore.a in Frameworks */,
+				AB0F8EE8639329AA816DF418 /* libsqlite3.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -55,14 +99,34 @@
 		171D6C198AE40ED4A040BB61 = {
 			isa = PBXGroup;
 			children = (
-				03C67AB08DB7C3DE3562796F /* Sources */,
+				F22ED2A57068029FCF7E5068 /* OllamaCompanionCore */,
+				915313340763502AAB9971AD /* OllamaCompanionIOS */,
 				F9CC34EB656D9CF1F01E41A9 /* Config */,
 				52308DF7C5083D9D6B58F8F4 /* Frameworks */,
 				27376E0C7D98A85EF39644D5 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		03C67AB08DB7C3DE3562796F /* Sources */ = {
+		F22ED2A57068029FCF7E5068 /* OllamaCompanionCore */ = {
+			isa = PBXGroup;
+			children = (
+				6DF775DAD02D49DB04EE9DBE /* AttachmentStorageManager.swift */,
+				DB3BF629EC0F3774CDCD1C7D /* ChatExporter.swift */,
+				7B1D28E5BD67D21C87A3580C /* ChatStreamOrchestrator.swift */,
+				01F7084E5AAEC1BA1A551454 /* TokenEstimator.swift */,
+				33140DA41FAC6F747FA0F428 /* FormattingEngines.swift */,
+				10B55D6616A36AC88FCC2EF3 /* DomainModels.swift */,
+				3B47532F7D41440878DC0642 /* OllamaApiClient.swift */,
+				41AB4CD42135C2CB939BF038 /* OllamaDtosAndAccumulator.swift */,
+				489D5713091487C638F2D375 /* SQLiteDatabase.swift */,
+				23B8CB6D04371395275DF0D5 /* SSRFGuardAndWebExtractor.swift */,
+				84E96D15A23D30E02FDC4738 /* SecretAndPreferencesStore.swift */,
+				071CAF4622D3ED577BF702D8 /* SecurityValidators.swift */,
+			);
+			name = OllamaCompanionCore;
+			sourceTree = "<group>";
+		};
+		915313340763502AAB9971AD /* OllamaCompanionIOS */ = {
 			isa = PBXGroup;
 			children = (
 				237858EDC125502B29655A35 /* IOSAppContainerAndViewModel.swift */,
@@ -76,7 +140,7 @@
 				483217D03ADBA620E22F4181 /* RichMarkdownAndMathViews.swift */,
 				0242AFC93B0DE627378AC2D6 /* ConfigurationSheetsViews.swift */,
 			);
-			name = Sources;
+			name = OllamaCompanionIOS;
 			sourceTree = "<group>";
 		};
 		F9CC34EB656D9CF1F01E41A9 /* Config */ = {
@@ -99,6 +163,7 @@
 		27376E0C7D98A85EF39644D5 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				68BA0FFDC6651A763004D4BE /* libOllamaCompanionCore.a */,
 				758A67B57105816712F912B6 /* OllamaCompanion.app */,
 			);
 			name = Products;
@@ -107,9 +172,25 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		21BB7F0B5E6C7937961D5FF6 /* OllamaCompanionCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6EDB1CF70CE86DD18EF19504 /* Build configuration list for PBXNativeTarget "OllamaCompanionCore" */;
+			buildPhases = (
+				C4633E769C51A1B90086D6E7 /* Sources */,
+				78FF99A83EC2637957207333 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OllamaCompanionCore;
+			productName = OllamaCompanionCore;
+			productReference = 68BA0FFDC6651A763004D4BE /* libOllamaCompanionCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
 		ECF538608E4FDC909DBA4D4C /* OllamaCompanion */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2B29651C5D60CB44D2936B9D /* Build configuration list for PBXNativeTarget "OllamaCompanion" */;
+			buildConfigurationList = 80D7BC760B76F8078834EA11 /* Build configuration list for PBXNativeTarget "OllamaCompanion" */;
 			buildPhases = (
 				68B73D03FA6888162E365813 /* Sources */,
 				241AAC85599E712082B78443 /* Frameworks */,
@@ -118,11 +199,9 @@
 			buildRules = (
 			);
 			dependencies = (
+				D811103494D0319403511D82 /* PBXTargetDependency */,
 			);
 			name = OllamaCompanion;
-			packageProductDependencies = (
-				BE902EE78925389E5E13FE3A /* OllamaCompanionCore */,
-			);
 			productName = OllamaCompanion;
 			productReference = 758A67B57105816712F912B6 /* OllamaCompanion.app */;
 			productType = "com.apple.product-type.application";
@@ -147,13 +226,11 @@
 				Base,
 			);
 			mainGroup = 171D6C198AE40ED4A040BB61;
-			packageReferences = (
-				AE4B75FD20F72DDE1EBCF411 /* XCLocalSwiftPackageReference "." */,
-			);
 			productRefGroup = 27376E0C7D98A85EF39644D5 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				21BB7F0B5E6C7937961D5FF6 /* OllamaCompanionCore */,
 				ECF538608E4FDC909DBA4D4C /* OllamaCompanion */,
 			);
 		};
@@ -171,24 +248,51 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		C4633E769C51A1B90086D6E7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0DFB189F366377094927C836 /* AttachmentStorageManager.swift in Sources */,
+				7A7231F2AEB02F3BDEFF81E9 /* ChatExporter.swift in Sources */,
+				3F3107667226A64073A8FF83 /* ChatStreamOrchestrator.swift in Sources */,
+				46C37315BD117427F7893AFA /* TokenEstimator.swift in Sources */,
+				670F187F2FA6FA3AD9135AA0 /* FormattingEngines.swift in Sources */,
+				524548FB5F4E1677F26DAF8C /* DomainModels.swift in Sources */,
+				CDF57FC3E80393AFCD93B85B /* OllamaApiClient.swift in Sources */,
+				2B7D8E17114E2E43AD5F1381 /* OllamaDtosAndAccumulator.swift in Sources */,
+				5593CCF34FE1F44DCD272A84 /* SQLiteDatabase.swift in Sources */,
+				7F675E4B37AD871738B5AAD5 /* SSRFGuardAndWebExtractor.swift in Sources */,
+				BA0380F42F0E406B1B30356F /* SecretAndPreferencesStore.swift in Sources */,
+				2B33D7B9EC5332C9E12DED0D /* SecurityValidators.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		68B73D03FA6888162E365813 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				951CB2EF7F862008ADE892A3 /* IOSAppContainerAndViewModel.swift in Sources */,
-				872648769E598C8A27BD5EC6 /* OllamaCompanionApp.swift in Sources */,
-				E05464AC5AA51347679B09AE /* BiometricLockAndBackground.swift in Sources */,
-				3DE6BF8CFE5B8845BF53C56C /* IOSAttachmentImporter.swift in Sources */,
-				4593A9986D1367973597559B /* KeychainSecretStore.swift in Sources */,
-				4DCC5DB321506FFDCFD9D182 /* SensitivePasteboardAndSpeech.swift in Sources */,
-				2192488B4C6F5C8F3B20608A /* URLSessionTofuTransport.swift in Sources */,
-				A8C0931CDDF80B29A76F4110 /* ChatWorkspaceAndCardsViews.swift in Sources */,
-				9A8289A6319E7FE892D9C740 /* RichMarkdownAndMathViews.swift in Sources */,
-				98CB53C688316F9729516483 /* ConfigurationSheetsViews.swift in Sources */,
+				277C65B8D614082C18595FA0 /* IOSAppContainerAndViewModel.swift in Sources */,
+				18C129E55F6D5B1F69C9F333 /* OllamaCompanionApp.swift in Sources */,
+				0CFDE85BB8B3FE51D1F38D9A /* BiometricLockAndBackground.swift in Sources */,
+				CEB3D8B61DB5AC336B28F2A9 /* IOSAttachmentImporter.swift in Sources */,
+				25248C5727B5785215C22185 /* KeychainSecretStore.swift in Sources */,
+				16CF601DE3C08F4AD07E16C2 /* SensitivePasteboardAndSpeech.swift in Sources */,
+				08FDF7A77574BFDAD49C488B /* URLSessionTofuTransport.swift in Sources */,
+				2BB4A955EF0CF6CEAB1CA3C0 /* ChatWorkspaceAndCardsViews.swift in Sources */,
+				DB348383C7F6BC3C217D4998 /* RichMarkdownAndMathViews.swift in Sources */,
+				4ADA459D5909A13EE5839EC7 /* ConfigurationSheetsViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D811103494D0319403511D82 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 21BB7F0B5E6C7937961D5FF6 /* OllamaCompanionCore */;
+			targetProxy = 0193056B2619BDFBEFCBAB97 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		ADBF2A7E925260D30804AD46 /* Debug */ = {
@@ -217,10 +321,36 @@
 			};
 			name = Release;
 		};
-		C30EBC9344CFB7A1C3F1AB0A /* Debug */ = {
+		BE16B01664140CE8C6DB0DFB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEFINES_MODULE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_MODULE_NAME = OllamaCompanionCore;
+				PRODUCT_NAME = OllamaCompanionCore;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		715A295828A3B40B87C476D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEFINES_MODULE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_MODULE_NAME = OllamaCompanionCore;
+				PRODUCT_NAME = OllamaCompanionCore;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		4FB816CE9F751B353DB0451D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
 				INFOPLIST_FILE = Config/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -231,10 +361,12 @@
 			};
 			name = Debug;
 		};
-		7320F091D944CBFEF9A70ACE /* Release */ = {
+		2E289A5C6D31D9B8FA06CC2C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
 				INFOPLIST_FILE = Config/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -257,30 +389,25 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2B29651C5D60CB44D2936B9D /* Build configuration list for PBXNativeTarget "OllamaCompanion" */ = {
+		6EDB1CF70CE86DD18EF19504 /* Build configuration list for PBXNativeTarget "OllamaCompanionCore" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C30EBC9344CFB7A1C3F1AB0A /* Debug */,
-				7320F091D944CBFEF9A70ACE /* Release */,
+				BE16B01664140CE8C6DB0DFB /* Debug */,
+				715A295828A3B40B87C476D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		80D7BC760B76F8078834EA11 /* Build configuration list for PBXNativeTarget "OllamaCompanion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4FB816CE9F751B353DB0451D /* Debug */,
+				2E289A5C6D31D9B8FA06CC2C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCLocalSwiftPackageReference section */
-		AE4B75FD20F72DDE1EBCF411 /* XCLocalSwiftPackageReference "." */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = .;
-		};
-/* End XCLocalSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		BE902EE78925389E5E13FE3A /* OllamaCompanionCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = OllamaCompanionCore;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7783EEF4CA17F415BCE80EFA /* Project object */;
 }

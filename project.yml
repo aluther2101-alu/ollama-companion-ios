@@ -6,10 +6,6 @@ options:
   developmentLanguage: de
   xcodeVersion: "16.0"
 
-packages:
-  OllamaCompanionPackage:
-    path: .
-
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -17,6 +13,20 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 
 targets:
+  OllamaCompanionCore:
+    type: library.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/OllamaCompanionCore
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: OllamaCompanionCore
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
+    dependencies:
+      - sdk: libsqlite3.tbd
+
   OllamaCompanion:
     type: application
     platform: iOS
@@ -32,7 +42,8 @@ targets:
         PRODUCT_NAME: OllamaCompanion
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
     dependencies:
-      - package: OllamaCompanionPackage
-        product: OllamaCompanionCore
+      - target: OllamaCompanionCore
       - sdk: libsqlite3.tbd
