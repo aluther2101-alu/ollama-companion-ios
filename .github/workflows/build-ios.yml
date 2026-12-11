@@ -58,20 +58,16 @@ jobs:
   ios-xcode-build:
     name: "Stage 2 (macOS Xcode 16): Native iOS 17+ IPA & Simulator Build"
     needs: container-guardrails
-    runs-on: macos-15
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Xcode 16 auswählen
-        run: sudo xcode-select -s /Applications/Xcode_16.2.app || true
-
-      - name: XcodeGen sicherstellen
         run: |
-          if ! command -v xcodegen >/dev/null 2>&1; then
-            brew install xcodegen
-          fi
+          sudo xcode-select -s /Applications/Xcode_16.2.app || true
+          xcodebuild -version
 
       - name: SwiftPM Core Unit-Tests auf macOS ausführen
         run: swift test --parallel

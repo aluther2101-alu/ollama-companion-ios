@@ -15,11 +15,7 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
     exit 1
 fi
 
-if command -v xcodegen >/dev/null 2>&1; then
-    xcodegen generate
-else
-    python3 ./scripts/generate-xcodeproj.py
-fi
+python3 ./scripts/generate-xcodeproj.py
 
 echo "==> Kompiliere native ARM64-iOS-App (Release, iphoneos) ..."
 xcodebuild \
