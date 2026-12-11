@@ -343,7 +343,7 @@ def main() -> int:
 \t\t\tisa = XCBuildConfiguration;
 \t\t\tbuildSettings = {{
 \t\t\t\tCLANG_ENABLE_MODULES = YES;
-\t\t\t\tENABLE_USER_SCRIPT_SANDBOXING = YES;
+\t\t\t\tENABLE_USER_SCRIPT_SANDBOXING = NO;
 \t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 17.0;
 \t\t\t\tSDKROOT = iphoneos;
 \t\t\t\tSWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -356,7 +356,7 @@ def main() -> int:
 \t\t\tisa = XCBuildConfiguration;
 \t\t\tbuildSettings = {{
 \t\t\t\tCLANG_ENABLE_MODULES = YES;
-\t\t\t\tENABLE_USER_SCRIPT_SANDBOXING = YES;
+\t\t\t\tENABLE_USER_SCRIPT_SANDBOXING = NO;
 \t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 17.0;
 \t\t\t\tSDKROOT = iphoneos;
 \t\t\t\tSWIFT_COMPILATION_MODE = wholemodule;
